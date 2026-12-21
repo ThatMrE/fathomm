@@ -1,6 +1,10 @@
 # Fathomm
 
-The Fathomm website (fathomm.org). A plain static site. Deploying it needs no build step.
+Live site: **[https://fathomm.org](https://fathomm.org)**
+
+The Fathomm website. A plain static site. Deploying it needs no build step.
+Netlify publishes the repository root (`netlify.toml`). Licensed under the MIT
+License, Copyright 2026 Elliot Roth — see [LICENSE](LICENSE).
 
 ## Structure
 
@@ -26,8 +30,12 @@ CNAME                      Custom domain. .nojekyll serves folders/paths as-is.
 
 ## Hosting & submissions
 
-The site is hosted on **Netlify** (project `fathomm`, git-connected to `main` — every push
-deploys). Clinic submissions on `/submit` use **Netlify Forms** (`clinic-submission`). To
+The site is hosted on **Netlify** at [https://fathomm.org](https://fathomm.org)
+(project `fathomm`, git-connected to `main` — every push deploys). `netlify.toml`
+publishes the repo root and sets `X-Frame-Options: DENY` on the document pages,
+plus `X-Content-Type-Options`, `Referrer-Policy`, and `Permissions-Policy` on
+every response. `/embeds/*` is left frameable so the map widget can be iframed.
+Clinic submissions on `/submit` use **Netlify Forms** (`clinic-submission`). To
 activate: Netlify dashboard → **Forms → Enable form detection**, then redeploy. Submissions
 appear in the Forms tab (and email, if a notification is configured); they are a moderation
 queue — approve, then add to `data/directory_sources.psv` and rebuild.
@@ -40,7 +48,10 @@ each file works on its own with no server code and no data fetch.
 ```bash
 python3 -m http.server 8000
 # then open:
+#   http://localhost:8000/
+#   http://localhost:8000/voyage/
 #   http://localhost:8000/atlas/
+#   http://localhost:8000/submit/
 #   http://localhost:8000/embeds/fathomm-map.html
 ```
 

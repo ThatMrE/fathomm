@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FATHOMM — Voyages</title>
 <meta name="description" content="Fathomm offers luxury 24-hour medical voyages from San Francisco into international waters for cutting-edge gene therapy and peptide treatments.">
+<link rel="canonical" href="https://fathomm.org/voyage/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FATHOMM">
+<meta property="og:title" content="FATHOMM — Voyages">
+<meta property="og:description" content="Fathomm offers luxury 24-hour medical voyages from San Francisco into international waters for cutting-edge gene therapy and peptide treatments.">
+<meta property="og:url" content="https://fathomm.org/voyage/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="FATHOMM — Voyages">
+<meta name="twitter:description" content="Fathomm offers luxury 24-hour medical voyages from San Francisco into international waters for cutting-edge gene therapy and peptide treatments.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -170,8 +180,7 @@
     animation: scrollPulse 2s infinite;
   }
   .scroll-indicator span {
-    font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-dim);
-    color: rgba(201,168,76,0.4);
+    font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold);
   }
 
   /* ── WAVE SVG ── */
@@ -560,7 +569,7 @@
   .form-note {
     margin-top: 1rem;
     font-size: 0.75rem;
-    color: rgba(240,240,240,0.3);
+    color: rgba(240,240,240,0.78);
   }
 
   /* ── FOOTER ── */
@@ -592,7 +601,7 @@
   .footer-nav a:hover { color: var(--gold); }
   .footer-text {
     font-size: 0.75rem;
-    color: rgba(240,240,240,0.25);
+    color: rgba(240,240,240,0.78);
     line-height: 1.8;
   }
 
@@ -678,6 +687,20 @@
     filter: blur(100px);
     pointer-events: none;
     opacity: 0.4;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+    .hero-pre, .hero-title, .hero-tagline, .hero-cta, .scroll-indicator, .reveal {
+      opacity: 1 !important;
+      transform: none !important;
+    }
   }
 </style>
 </head>
@@ -1132,31 +1155,33 @@
     animId = requestAnimationFrame(drawParticles);
   }
 
-  resizeCanvas();
-  createParticles();
-  drawParticles();
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    resizeCanvas();
+    createParticles();
+    drawParticles();
 
-  let resizeTimeout;
-  window.addEventListener('resize', () => {
-    clearTimeout(resizeTimeout);
-    resizeTimeout = setTimeout(() => {
-      resizeCanvas();
-      createParticles();
-    }, 200);
-  });
-
-  // ── Pause particles when not in view ──
-  const heroObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        if (!animId) drawParticles();
-      } else {
-        cancelAnimationFrame(animId);
-        animId = null;
-      }
+    let resizeTimeout;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(() => {
+        resizeCanvas();
+        createParticles();
+      }, 200);
     });
-  }, { threshold: 0 });
-  heroObserver.observe(document.querySelector('.hero'));
+
+    // ── Pause particles when not in view ──
+    const heroObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          if (!animId) drawParticles();
+        } else {
+          cancelAnimationFrame(animId);
+          animId = null;
+        }
+      });
+    }, { threshold: 0 });
+    heroObserver.observe(document.querySelector('.hero'));
+  }
 
 })();
 

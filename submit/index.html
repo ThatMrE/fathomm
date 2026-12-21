@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FATHOMM — Submit a Clinic</title>
 <meta name="description" content="Submit a medical-tourism clinic or hospital to the Fathomm directory. Reviewed before listing.">
+<link rel="canonical" href="https://fathomm.org/submit/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FATHOMM">
+<meta property="og:title" content="FATHOMM — Submit a Clinic">
+<meta property="og:description" content="Submit a medical-tourism clinic or hospital to the Fathomm directory. Reviewed before listing.">
+<meta property="og:url" content="https://fathomm.org/submit/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="FATHOMM — Submit a Clinic">
+<meta name="twitter:description" content="Submit a medical-tourism clinic or hospital to the Fathomm directory. Reviewed before listing.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap');
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -72,7 +82,7 @@
   button.submit:hover { background:var(--gold-light); box-shadow:0 0 40px rgba(201,168,76,0.3); }
   button.submit:disabled { opacity:.6; cursor:default; }
   .recaptcha-field { margin-top:0.4rem; margin-bottom:1rem; min-height:78px; overflow-x:auto; }
-  .note { margin-top:1rem; font-size:0.75rem; color:rgba(240,240,240,0.4); }
+  .note { margin-top:1rem; font-size:0.75rem; color:rgba(240,240,240,0.78); }
   .formmsg { margin-top:1.2rem; font-size:0.9rem; color:var(--cyan); min-height:1.2em; }
   .formmsg.err { color:#f0917f; }
 
@@ -82,7 +92,16 @@
   .footer-nav { display:flex; justify-content:center; flex-wrap:wrap; gap:1.3rem; margin-bottom:1.2rem; }
   .footer-nav a { color:var(--white-dim); text-decoration:none; font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase; }
   .footer-nav a:hover { color:var(--gold); }
-  .footer-text { font-size:0.72rem; color:rgba(240,240,240,0.28); line-height:1.8; max-width:640px; margin:0 auto; }
+  .footer-text { font-size:0.72rem; color:rgba(240,240,240,0.78); line-height:1.8; max-width:640px; margin:0 auto; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 </style>
 </head>
 <body>
