@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FATHOMM — Luxury Medical Voyages</title>
 <meta name="description" content="FATHOMM: luxury 24-hour medical voyages from San Francisco into international waters — cutting-edge gene therapy and peptide protocols, beyond the horizon of conventional medicine.">
+<link rel="canonical" href="https://fathomm.org/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FATHOMM">
+<meta property="og:title" content="FATHOMM — Luxury Medical Voyages">
+<meta property="og:description" content="FATHOMM: luxury 24-hour medical voyages from San Francisco into international waters — cutting-edge gene therapy and peptide protocols, beyond the horizon of conventional medicine.">
+<meta property="og:url" content="https://fathomm.org/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="FATHOMM — Luxury Medical Voyages">
+<meta name="twitter:description" content="FATHOMM: luxury 24-hour medical voyages from San Francisco into international waters — cutting-edge gene therapy and peptide protocols, beyond the horizon of conventional medicine.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
@@ -104,7 +114,7 @@
     z-index: 2; opacity: 0; animation: fadeIn 1s 1.5s forwards; }
   .scroll-indicator .line { width: 1px; height: 50px; background: linear-gradient(to bottom, var(--gold), transparent);
     margin: 0 auto 0.5rem; animation: scrollPulse 2s infinite; }
-  .scroll-indicator span { font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(201,168,76,0.4); }
+  .scroll-indicator span { font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); }
 
   /* ── WAVE ── */
   .wave-divider { position: relative; width: 100%; line-height: 0; margin-top: -1px; }
@@ -245,7 +255,7 @@
   .form-submit { width: 100%; padding: 1rem; border: 1px solid var(--gold); background: var(--gold); color: var(--deep);
     font-family: var(--sans); font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; cursor: pointer; transition: all 0.4s; }
   .form-submit:hover { background: var(--gold-light); box-shadow: 0 0 40px rgba(201,168,76,0.3); }
-  .form-note { margin-top: 1rem; font-size: 0.75rem; color: rgba(240,240,240,0.3); text-align: center; }
+  .form-note { margin-top: 1rem; font-size: 0.75rem; color: rgba(240,240,240,0.78); text-align: center; }
 
   /* ── FOOTER ── */
   footer { padding: 3rem 2rem; border-top: 1px solid rgba(201,168,76,0.08); text-align: center; background: var(--deep); }
@@ -253,7 +263,7 @@
   .footer-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 1.5rem; }
   .footer-nav a { color: var(--white-dim); text-decoration: none; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; transition: color 0.3s; }
   .footer-nav a:hover { color: var(--gold); }
-  .footer-text { font-size: 0.72rem; color: rgba(240,240,240,0.28); line-height: 1.9; max-width: 780px; margin: 0 auto; }
+  .footer-text { font-size: 0.72rem; color: rgba(240,240,240,0.78); line-height: 1.9; max-width: 780px; margin: 0 auto; }
 
   /* ── ANIMATIONS ── */
   @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
@@ -276,6 +286,20 @@
     nav { padding: 1rem 1.5rem; } nav.scrolled { padding: 0.8rem 1.5rem; }
     .section-pad { padding: 4.5rem 1.5rem; }
     .hero-title { letter-spacing: 0.15em; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+    .hero-pre, .hero-title, .hero-tagline, .hero-actions, .scroll-indicator, .reveal {
+      opacity: 1 !important;
+      transform: none !important;
+    }
   }
 </style>
 </head>
@@ -494,12 +518,14 @@
     }
     animId = requestAnimationFrame(drawParticles);
   }
-  resizeCanvas(); createParticles(); drawParticles();
-  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { resizeCanvas(); createParticles(); }, 200); });
-  const heroObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => { if (entry.isIntersecting){ if(!animId) drawParticles(); } else { cancelAnimationFrame(animId); animId = null; } });
-  }, { threshold: 0 });
-  heroObserver.observe(document.querySelector('.hero'));
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    resizeCanvas(); createParticles(); drawParticles();
+    let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { resizeCanvas(); createParticles(); }, 200); });
+    const heroObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting){ if(!animId) drawParticles(); } else { cancelAnimationFrame(animId); animId = null; } });
+    }, { threshold: 0 });
+    heroObserver.observe(document.querySelector('.hero'));
+  }
 })();
 
 // ── WAITLIST ──

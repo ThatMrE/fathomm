@@ -4,6 +4,17 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Fathomm — Medical-Tourism Atlas</title>
+<meta name="description" content="Search Fathomm's medical-tourism atlas: a trust-scored map and directory of clinics and hospitals across 35 countries.">
+<link rel="canonical" href="https://fathomm.org/atlas/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FATHOMM">
+<meta property="og:title" content="Fathomm — Medical-Tourism Atlas">
+<meta property="og:description" content="Search Fathomm's medical-tourism atlas: a trust-scored map and directory of clinics and hospitals across 35 countries.">
+<meta property="og:url" content="https://fathomm.org/atlas/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Fathomm — Medical-Tourism Atlas">
+<meta name="twitter:description" content="Search Fathomm's medical-tourism atlas: a trust-scored map and directory of clinics and hospitals across 35 countries.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -236,7 +247,7 @@ footer .brand{font-family:'Cormorant Garamond';font-size:30px;color:#fff}
 footer a{color:#bcd6e1}
 .disc{margin-top:26px;padding-top:22px;border-top:1px solid rgba(255,255,255,.08);font-size:12.5px;
   color:#7f9aab;max-width:900px}
-.wm{font-size:11px;color:#5f7a8b;margin-top:14px}
+.wm{font-size:11px;color:#9db6c4;margin-top:14px}
 
 /* ============================================================
    GOLD / NAVY LUXURY RESKIN — site-wide design
@@ -270,7 +281,7 @@ a{color:var(--gold)}
 #sun circle,#sun{opacity:.3}
 .hero-content .kicker{color:#0ef5e3}
 .hero-stats .n{color:#c9a84c}
-.scrollcue{color:rgba(201,168,76,.5)}
+.scrollcue{color:#c9a84c}
 
 /* --- GENERIC BLOCKS --- */
 .block{color:var(--ink)}
@@ -278,7 +289,7 @@ a{color:var(--gold)}
 .block.dark{background:#0a1628}
 .lead{color:rgba(240,240,240,.78);font-weight:400}
 .block.dark .lead{color:rgba(240,240,240,.78)}
-.sub,.block.dark .sub{color:rgba(240,240,240,.5)}
+.sub,.block.dark .sub{color:rgba(240,240,240,.78)}
 h2.big{color:#f0f0f0}
 .eyebrow{color:#0ef5e3}
 
@@ -306,7 +317,7 @@ h2.big{color:#f0f0f0}
 .rank{background:linear-gradient(160deg,rgba(201,168,76,.03),rgba(10,22,40,.85));border:1px solid rgba(201,168,76,.12);box-shadow:0 20px 50px rgba(0,0,0,.4)}
 .rank .rh{border-bottom-color:rgba(201,168,76,.12)}
 .rank .rh h3{color:#f0f0f0}
-.rank .rh .cnt{color:rgba(240,240,240,.5)}
+.rank .rh .cnt{color:rgba(240,240,240,.78)}
 .sortsel{background:#0d1f3c;border-color:rgba(201,168,76,.2);color:rgba(240,240,240,.7)}
 .row{border-bottom-color:rgba(201,168,76,.08)}
 .row:hover{background:rgba(201,168,76,.05)}
@@ -368,6 +379,17 @@ footer{background:#0a1628;border-top:1px solid rgba(201,168,76,.1)}
 footer .brand{color:#c9a84c;font-family:'Cormorant Garamond',serif;letter-spacing:.2em}
 footer a{color:rgba(240,240,240,.6)}
 footer a:hover{color:#c9a84c}
+footer .disc, footer .wm{color:rgba(240,240,240,.78)}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1 !important; transform: none !important; }
+}
 </style>
 </head>
 <body>
@@ -490,7 +512,7 @@ footer a:hover{color:#c9a84c}
       <p class="sub">Signature-procedure price bands (USD, 2026). Striped bar = typical home-market price. Solid teal = destination price.</p>
     </div>
     <div class="pricewrap" id="pricewrap"></div>
-    <p class="wm" style="color:#7f96a6;margin-top:16px">Full per-clinic pricing lives in the accompanying dataset. Longevity "revitalisation" and experimental categories have no home-market equivalent, so the Atlas carries them instead of this chart.</p>
+    <p class="wm" style="color:rgba(240,240,240,.78);margin-top:16px">Full per-clinic pricing lives in the accompanying dataset. Longevity "revitalisation" and experimental categories have no home-market equivalent, so the Atlas carries them instead of this chart.</p>
   </div>
 </section>
 
@@ -582,7 +604,7 @@ footer a:hover{color:#c9a84c}
   transition:.2s;white-space:nowrap;user-select:none}
 #directory .d-pill:hover{border-color:#c9a84c;color:#c9a84c}
 #directory .d-pill.on{background:#c9a84c;border-color:#c9a84c;color:#0a1628;font-weight:500}
-#directory .d-count{margin-top:1.2rem;font-family:'Inter',sans-serif;font-size:.78rem;letter-spacing:.04em;color:rgba(240,240,240,.45)}
+#directory .d-count{margin-top:1.2rem;font-family:'Inter',sans-serif;font-size:.78rem;letter-spacing:.04em;color:rgba(240,240,240,.78)}
 
 #directory .d-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1rem;margin-top:1rem}
 #directory .d-card{background:linear-gradient(160deg,rgba(201,168,76,.035),rgba(10,22,40,.85));border:1px solid rgba(201,168,76,.12);
@@ -595,12 +617,12 @@ footer a:hover{color:#c9a84c}
 #directory .d-tag{font-family:'Inter',sans-serif;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;padding:.2rem .5rem;border-radius:3px;font-weight:600}
 #directory .d-tag.tier{color:#0a1628}
 #directory .d-tag.scored{background:rgba(201,168,76,.14);color:#e0c872;border:1px solid rgba(201,168,76,.4)}
-#directory .d-tag.listed{background:rgba(255,255,255,.05);color:rgba(240,240,240,.5);border:1px solid rgba(255,255,255,.12)}
+#directory .d-tag.listed{background:rgba(255,255,255,.05);color:rgba(240,240,240,.78);border:1px solid rgba(255,255,255,.12)}
 #directory .d-tag.accr{background:rgba(14,245,227,.08);color:#0ef5e3;border:1px solid rgba(14,245,227,.22)}
 #directory .d-tag.defunct{background:rgba(192,57,43,.14);color:#f0917f;border:1px solid rgba(192,57,43,.4)}
 #directory .d-card a.site{font-family:'Inter',sans-serif;font-size:.76rem;letter-spacing:.03em;color:#0ef5e3;text-decoration:none;margin-top:.15rem}
 #directory .d-card a.site:hover{color:#c9a84c}
-#directory .d-empty{color:rgba(240,240,240,.5);font-family:'Inter',sans-serif;padding:2rem 0;text-align:center}
+#directory .d-empty{color:rgba(240,240,240,.78);font-family:'Inter',sans-serif;padding:2rem 0;text-align:center}
 #directory .d-more{margin-top:1.4rem;text-align:center}
 #directory .d-more button{background:transparent;border:1px solid rgba(201,168,76,.3);color:#c9a84c;border-radius:2px;
   padding:.7rem 1.6rem;font-family:'Inter',sans-serif;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:.3s}
@@ -608,7 +630,7 @@ footer a:hover{color:#c9a84c}
 
 #directory .d-sources{margin-top:4rem;padding-top:2rem;border-top:1px solid rgba(201,168,76,.1)}
 #directory .d-sources h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-size:1.5rem;color:#f0f0f0}
-#directory .d-sources p{font-family:'Inter',sans-serif;font-size:.82rem;color:rgba(240,240,240,.5);line-height:1.8;max-width:820px;margin-top:.7rem}
+#directory .d-sources p{font-family:'Inter',sans-serif;font-size:.82rem;color:rgba(240,240,240,.78);line-height:1.8;max-width:820px;margin-top:.7rem}
 #directory .d-sources .links{display:flex;flex-wrap:wrap;gap:.5rem .4rem;margin-top:1rem}
 #directory .d-sources .links a{font-family:'Inter',sans-serif;font-size:.74rem;color:rgba(240,240,240,.7);text-decoration:none;
   border:1px solid rgba(201,168,76,.18);border-radius:999px;padding:.4rem .85rem;transition:.2s}
@@ -4253,11 +4275,12 @@ addEventListener('scroll',()=>{nav.classList.toggle('solid',scrollY>60)});
 const P=[['sun',.20],['sunglow',.16],['wave3',.10],['boat',.06],['wave2',-.05],['wave1',-.12]];
 function heroPar(){const y=scrollY;for(const[id,s]of P){const el=document.getElementById(id);
   if(el)el.style.transform=`translateY(${y*s}px)`+(id==='sun'||id==='sunglow'?' translateX(-0%)':'')}}
-addEventListener('scroll',()=>requestAnimationFrame(heroPar));
-/* case-study waves parallax */
 const cw=document.getElementById('cwaves');
-addEventListener('scroll',()=>{const r=cw.getBoundingClientRect();
-  cw.style.transform=`translateX(${(r.top*-.04)}px)`});
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  addEventListener('scroll',()=>requestAnimationFrame(heroPar));
+  addEventListener('scroll',()=>{const r=cw.getBoundingClientRect();
+    cw.style.transform=`translateX(${(r.top*-.04)}px)`});
+}
 
 /* ---------------- reveal on scroll ---------------- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.15});
