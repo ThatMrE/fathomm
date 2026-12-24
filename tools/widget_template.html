@@ -4,14 +4,25 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Fathomm — Medical-Tourism Trust Map</title>
+<meta name="description" content="Embeddable Fathomm map of medical-tourism clinics, ranked by Trust Score.">
+<link rel="canonical" href="https://fathomm.org/embeds/fathomm-map.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FATHOMM">
+<meta property="og:title" content="Fathomm — Medical-Tourism Trust Map">
+<meta property="og:description" content="Embeddable Fathomm map of medical-tourism clinics, ranked by Trust Score.">
+<meta property="og:url" content="https://fathomm.org/embeds/fathomm-map.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Fathomm — Medical-Tourism Trust Map">
+<meta name="twitter:description" content="Embeddable Fathomm map of medical-tourism clinics, ranked by Trust Score.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
 <style>
 :root{
-  --deep:#04263f; --ocean:#0a3d62; --teal:#1b8a9c; --teal2:#12a5b0; --gold:#e9b949;
-  --ink:#0c2233; --paper:#f4f7f8; --muted:#6b8296; --line:#e2ebef;
+  --deep:#04263f; --ocean:#0a3d62; --teal:#0c6e78; --teal2:#0b6b74; --gold:#e9b949;
+  --ink:#0c2233; --paper:#f4f7f8; --muted:#4a6578; --line:#e2ebef;
   --A:#1f9d6b; --B:#2f86c9; --C:#d9a021; --D:#e07b39; --E:#c0392b;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -69,9 +80,9 @@ a{color:var(--teal)}
 .leaflet-popup-content b{font-family:'Cormorant Garamond';font-size:15px}
 
 /* ---- footer ---- */
-.wfoot{padding:8px 18px 12px;font-size:10.5px;color:#7f96a6;display:flex;justify-content:space-between;
+.wfoot{padding:8px 18px 12px;font-size:10.5px;color:#4a6578;display:flex;justify-content:space-between;
   gap:12px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line)}
-.wfoot a{color:#5f7d90}
+.wfoot a{color:#2c4658}
 
 /* ---- detail drawer ---- */
 .backdrop{position:absolute;inset:0;background:rgba(4,38,63,.28);opacity:0;visibility:hidden;transition:.25s;z-index:40}
@@ -84,7 +95,7 @@ a{color:var(--teal)}
 .dh h3{font-family:'Cormorant Garamond';font-size:25px;font-weight:700;line-height:1.05}
 .dh .loc{color:var(--muted);font-size:13px;margin-top:3px}
 .closeb{flex:0 0 auto;width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:#fff;
-  cursor:pointer;font-size:17px;color:#5f7d90;line-height:1}
+  cursor:pointer;font-size:17px;color:#2c4658;line-height:1}
 .closeb:hover{background:#f2f6f7}
 .dbody{overflow-y:auto;padding:16px 20px 22px}
 .scorepill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;color:#fff;
@@ -105,7 +116,7 @@ a{color:var(--teal)}
 .btn{display:inline-flex;align-items:center;gap:7px;background:var(--ocean);color:#fff;text-decoration:none;
   padding:10px 16px;border-radius:9px;font-weight:600;font-size:13.5px;margin-top:16px;transition:.18s}
 .btn:hover{background:var(--teal)}
-.disc-mini{margin-top:16px;font-size:11px;color:#8aa0ae;line-height:1.5;border-top:1px solid var(--line);padding-top:12px}
+.disc-mini{margin-top:16px;font-size:11px;color:#3d5a6e;line-height:1.5;border-top:1px solid var(--line);padding-top:12px}
 
 /* ---- responsive ---- */
 @media(max-width:760px){
@@ -113,6 +124,14 @@ a{color:var(--teal)}
   #map{flex:0 0 auto;height:300px}
   .rank{width:auto;flex:1;min-height:200px}
   .legend{display:none}
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 </style>
 </head>

@@ -1,0 +1,85 @@
+# Static site. Netlify publishes the repository root; there is no build command.
+[build]
+  publish = "."
+
+# Baseline headers on every response.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# Clickjacking protection on documents. /embeds/* is omitted on purpose:
+# embeds/fathomm-map.html is the iframe-ready map widget. Netlify header
+# rules accumulate, and X-Frame-Options cannot be unset once a splat sets it,
+# so DENY is listed per document path instead of on /*.
+[[headers]]
+  for = "/"
+  [headers.values]
+    X-Frame-Options = "DENY"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    X-Frame-Options = "DENY"
+
+[[headers]]
+  for = "/voyage"
+  [headers.values]
+    X-Frame-Options = "DENY"
+
+[[headers]]
+  for = "/voyage/"
+  [headers.values]
+    X-Frame-Options = "DENY"
+
+[[headers]]
+  for = "/voyage/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+
+[[headers]]
+  for = "/atlas"
+  [headers.values]
+    X-Frame-Options = "DENY"
+
+[[headers]]
+  for = "/atlas/"
+  [headers.values]
+    X-Frame-Options = "DENY"
+
+[[headers]]
+  for = "/atlas/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+
+[[headers]]
+  for = "/submit"
+  [headers.values]
+    X-Frame-Options = "DENY"
+
+[[headers]]
+  for = "/submit/"
+  [headers.values]
+    X-Frame-Options = "DENY"
+
+[[headers]]
+  for = "/submit/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+
+[[headers]]
+  for = "/thank-you"
+  [headers.values]
+    X-Frame-Options = "DENY"
+
+[[headers]]
+  for = "/thank-you.html"
+  [headers.values]
+    X-Frame-Options = "DENY"
+
+[[headers]]
+  for = "/embeds/*"
+  [headers.values]
+    Content-Security-Policy = "frame-ancestors *"
